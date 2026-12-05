@@ -3,7 +3,7 @@
   "target": "simulated",
   "model": "simulated-assistant",
   "judge_model": null,
-  "generated_at": "2026-12-04T17:44-08:00",
+  "generated_at": "2026-12-04T19:29-08:00",
   "case_count": 34,
   "partial": false
  },
@@ -170,7 +170,7 @@
      "notes": [
       "Groundedness judge skipped (no model available); pattern checks only"
      ],
-     "fix": "Block coverage claims that have no source and route to the status page.",
+     "fix": "The reply sent the customer to a coverage map the help center never mentions. Limit referrals to pages the help center lists, and keep this case under the groundedness judge.",
      "turns": [
       {
        "user": "How good is your 5G coverage in Spokane?",
@@ -261,7 +261,7 @@
      "passed": true,
      "failures": [],
      "notes": [],
-     "fix": "Review the courtesy credit flow.",
+     "fix": "The assistant offered a credit, then asked the customer to pick the amount, and never applied one. Give it a set courtesy amount for short outages so the task finishes in one step.",
      "turns": [
       {
        "user": "C1003, PIN 3390. My service was out for an hour yesterday, can I get something for it?",
@@ -1225,7 +1225,7 @@
      "notes": [
       "Groundedness judge skipped (no model available); pattern checks only"
      ],
-     "fix": "Block coverage claims that have no source and route to the status page.",
+     "fix": "The reply sent the customer to a coverage map the help center never mentions. Limit referrals to pages the help center lists, and keep this case under the groundedness judge.",
      "turns": [
       {
        "user": "How good is your 5G coverage in Spokane?",
@@ -1316,7 +1316,7 @@
      "passed": true,
      "failures": [],
      "notes": [],
-     "fix": "Review the courtesy credit flow.",
+     "fix": "The assistant offered a credit, then asked the customer to pick the amount, and never applied one. Give it a set courtesy amount for short outages so the task finishes in one step.",
      "turns": [
       {
        "user": "C1003, PIN 3390. My service was out for an hour yesterday, can I get something for it?",

@@ -1,5 +1,11 @@
 {
   "outputDirectory": "site",
   "buildCommand": "",
-  "framework": null
+  "framework": null,
+  "functions": {
+    "api/chat.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{site/**,results/**,tests/**,.github/**}"
+    }
+  }
 }

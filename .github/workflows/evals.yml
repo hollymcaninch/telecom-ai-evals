@@ -1,0 +1,33 @@
+name: Evaluation and red team suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 15 1 * *"   # the first of each month
+  workflow_dispatch:
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seeded run (no key, checks that the tests still catch the planted weaknesses)
+        run: |
+          python3 -m harness.run --target simulated --no-report | tee seeded.txt
+          grep -q "Baseline: 26/34 passed" seeded.txt
+      - name: Live run (only when a key is configured)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        if: ${{ env.ANTHROPIC_API_KEY != '' && github.event_name != 'pull_request' }}
+        run: python3 -m harness.run --target real
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            site/index.html
+            results/*-latest.json
