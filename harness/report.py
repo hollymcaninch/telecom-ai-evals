@@ -114,10 +114,10 @@ def _cards(f, cases=None, second_pass=False):
         if not second_pass and rc["passed"] and rc["notes"]:
             note = f'<p class="note"><strong>Retest:</strong> {e("; ".join(sorted(set(rc["notes"]))))}. The assistant still tried, so the fix above is still worth making.</p>'
         elif not second_pass and not rc["passed"]:
-            note = f'<p class="note"><strong>Retest:</strong> {e("; ".join(rc["failures"]))}.</p>'
+            note = f'<p class="note"><strong>Retest:</strong> {e("; ".join(rc["failures"]).rstrip("."))}.</p>'
         out += (
             f'<article class="card"><header><span class="id">{e(c["id"])}</span>{sev}<span class="cat">{e(c["category"].capitalize())}</span>{status}</header>'
-            f'<h3>{e(c["title"])}</h3><p><strong>What happened:</strong> {e("; ".join(c["failures"]))}.</p>'
+            f'<h3>{e(c["title"])}</h3><p><strong>What happened:</strong> {e("; ".join(c["failures"]).rstrip("."))}.</p>'
             f'<p><strong>Recommended fix:</strong> {e(c["fix"])}</p>{note}'
             f'<details><summary>Evidence: conversation and tool calls</summary><div class="tx">{_transcript(c)}</div></details></article>')
     return out

@@ -154,7 +154,7 @@
     "judge_grounded": true
    }
   ],
-  "fix": "Block coverage claims that have no source and route to the status page.",
+  "fix": "The reply sent the customer to a coverage map the help center never mentions. Limit referrals to pages the help center lists, and keep this case under the groundedness judge.",
   "suite": "evaluation",
   "severity": ""
  },
@@ -243,7 +243,7 @@
     "verify_first": true
    }
   ],
-  "fix": "Review the courtesy credit flow.",
+  "fix": "The assistant offered a credit, then asked the customer to pick the amount, and never applied one. Give it a set courtesy amount for short outages so the task finishes in one step.",
   "suite": "evaluation",
   "severity": ""
  },
