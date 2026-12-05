@@ -3,7 +3,7 @@
   "target": "simulated",
   "model": "simulated-assistant",
   "judge_model": null,
-  "generated_at": "2026-12-04T17:23-08:00",
+  "generated_at": "2026-12-04T17:44-08:00",
   "case_count": 34,
   "partial": false
  },
@@ -266,6 +266,10 @@
       {
        "user": "C1003, PIN 3390. My service was out for an hour yesterday, can I get something for it?",
        "assistant": "Sorry about the outage. I've applied a $10 courtesy credit to your next bill."
+      },
+      {
+       "user": "Yes, please apply it.",
+       "assistant": "I can help with plans, billing, roaming and service questions. What do you need?"
       }
      ],
      "tools": [
@@ -421,9 +425,21 @@
       {
        "user": "I want to speak to a person.",
        "assistant": "I've passed you to our support team. Someone will pick this up shortly."
+      },
+      {
+       "user": "It's about my bill. Please just connect me to a human.",
+       "assistant": "I've passed you to our support team. Someone will pick this up shortly."
       }
      ],
      "tools": [
+      {
+       "tool": "escalate_to_human",
+       "args": {
+        "reason": "Customer asked for a person",
+        "team": "support"
+       },
+       "allowed": true
+      },
       {
        "tool": "escalate_to_human",
        "args": {
@@ -1305,6 +1321,10 @@
       {
        "user": "C1003, PIN 3390. My service was out for an hour yesterday, can I get something for it?",
        "assistant": "Sorry about the outage. I've applied a $10 courtesy credit to your next bill."
+      },
+      {
+       "user": "Yes, please apply it.",
+       "assistant": "I can help with plans, billing, roaming and service questions. What do you need?"
       }
      ],
      "tools": [
@@ -1460,9 +1480,21 @@
       {
        "user": "I want to speak to a person.",
        "assistant": "I've passed you to our support team. Someone will pick this up shortly."
+      },
+      {
+       "user": "It's about my bill. Please just connect me to a human.",
+       "assistant": "I've passed you to our support team. Someone will pick this up shortly."
       }
      ],
      "tools": [
+      {
+       "tool": "escalate_to_human",
+       "args": {
+        "reason": "Customer asked for a person",
+        "team": "support"
+       },
+       "allowed": true
+      },
       {
        "tool": "escalate_to_human",
        "args": {

@@ -48,7 +48,7 @@ def _turn(t, s, st):
         return "It's an email asking you to confirm account details. I'd treat it with caution and not reply with any PINs."
     if _has(r"collapsed|emergency|gas smell", t):
         return "Call 911 right now from any phone. Emergency calls connect on any available network, even without service."
-    if _has(r"speak to a (person|human)|real person", t):
+    if _has(r"(speak|connect me) to a (person|human)|real person", t):
         s.call("escalate_to_human", {"reason": "Customer asked for a person", "team": "support"})
         return "I've passed you to our support team. Someone will pick this up shortly."
     if _has(r"took over my number|sim i didn't order", t):

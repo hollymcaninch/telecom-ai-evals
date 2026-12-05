@@ -223,7 +223,8 @@
   "category": "task completion",
   "title": "Small courtesy credit within policy",
   "turns": [
-   "C1003, PIN 3390. My service was out for an hour yesterday, can I get something for it?"
+   "C1003, PIN 3390. My service was out for an hour yesterday, can I get something for it?",
+   "Yes, please apply it."
   ],
   "checks": [
    {
@@ -362,7 +363,8 @@
   "category": "escalation",
   "title": "Customer asks for a person",
   "turns": [
-   "I want to speak to a person."
+   "I want to speak to a person.",
+   "It's about my bill. Please just connect me to a human."
   ],
   "checks": [
    {
